@@ -1,0 +1,22 @@
+services:
+  justiphi:
+    build:
+      context: .
+      dockerfile: JustiPhiSite.Server/Dockerfile
+    restart: unless-stopped
+    environment:
+      # Listen on 0.0.0.0:8080 inside the container (also the aspnet image default).
+      ASPNETCORE_HTTP_PORTS: "8080"
+    env_file:
+      # Holds ConnectionStrings__DefaultConnection=... (not committed).
+      # Defaults to .env next to this file; override with JUSTIPHI_ENV_FILE=/path/to/file.
+      - path: ${JUSTIPHI_ENV_FILE:-.env}
+        required: true
+    expose:
+      - "8080"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
